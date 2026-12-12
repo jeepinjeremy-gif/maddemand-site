@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.claude/
+# Private notes and the one-time image pull name clients. They stay on this Mac only.
+BUILD-NOTES.md
+tools/get_images.py
+brand/unused-images/
+tools/private-terms.txt
