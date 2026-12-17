@@ -3,27 +3,32 @@ title: Mad Demand | Paid media that drives demand.
 description: Mad Demand runs Meta and Google ads for ecommerce and lead gen brands, and fixes the spot where your customers stop before they buy.
 ---
 <section class="hero dark glow">
+  <svg class="hero-slash" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="slash-fill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a4dd0" stop-opacity="0"/><stop offset=".55" stop-color="#2a4dd0" stop-opacity=".3"/><stop offset="1" stop-color="#62d3ee" stop-opacity=".5"/></linearGradient>
+      <linearGradient id="slash-edge" x1="0" y1="1" x2="1" y2="0"><stop offset=".15" stop-color="#62d3ee" stop-opacity="0"/><stop offset="1" stop-color="#62d3ee" stop-opacity=".8"/></linearGradient>
+    </defs>
+    <path fill="url(#slash-fill)" d="M0 1000 1000 0H1240L240 1000Z"/>
+    <path fill="none" stroke="url(#slash-edge)" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M240 1000 1240 0"/>
+  </svg>
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-main">
       <h1>Wherever your customers stop, we fix it.</h1>
-      <div class="bar"></div>
-      {{BOOK_BUTTON}}
+      <div class="hero-actions">{{BOOK_BUTTON}}<a class="link-arrow" href="{{ROOT}}work/">See our work</a></div>
     </div>
-    <figure class="proof-card">
-      <div class="pc-top"><span class="chip">Real ad account, Nov 2018</span><a href="{{ROOT}}work/natural-sweetener/">See the case study</a></div>
-      <img src="{{ROOT}}assets/img/work/sweetener-month-hero.webp" alt="Ads Manager totals for November 2018 for a natural sweetener brand, with $2,784.57 spent and $96,760.70 in sales circled." width="500" height="695">
-      <div class="pc-foot"><div><strong>$2,784</strong><span>Ad spend in one month</span></div><div><strong>$96,760</strong><span>Sales tracked by Meta</span></div></div>
-    </figure>
+    <div class="hero-stats">
+      <div><strong>$14M+</strong><span>In ad spend managed</span></div>
+      <div><strong>9 years</strong><span>Running paid ads</span></div>
+      <div><strong>Hundreds</strong><span>Of ad accounts audited</span></div>
+    </div>
   </div>
 </section>
-
-<section class="section-tight">
+<section class="logo-band dark">
   <div class="wrap">
     <h2 class="logo-head">Here are some of the brands we've worked with.</h2>
     {{LOGOS}}
   </div>
 </section>
-
 <section class="section soft">
   <div class="wrap">
     <div class="section-head"><h2>Here are three accounts we've grown.</h2></div>
@@ -34,29 +39,40 @@ description: Mad Demand runs Meta and Google ads for ecommerce and lead gen bran
 
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><h2>Here's what we do at each step where customers stop.</h2></div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-label"><i>1</i>The ad</div>
-        <h3>They see your ad and don't click.</h3>
-        <p>We write new hooks and make new ad images until the right people stop and click.</p>
-      </div>
-      <div class="step">
-        <div class="step-label"><i>2</i>The page</div>
-        <h3>They click your ad and leave the page.</h3>
-        <p>We make the page match the ad and sell one clear offer.</p>
-      </div>
-      <div class="step">
-        <div class="step-label"><i>3</i>The cart</div>
-        <h3>They add to cart and never start checkout.</h3>
-        <p>We look at the offer, the price and the shipping cost they see before they commit.</p>
-      </div>
-      <div class="step">
-        <div class="step-label"><i>4</i>The checkout</div>
-        <h3>They start checkout and don't finish.</h3>
-        <p>We find the step where they drop off and fix what's stopping them.</p>
-      </div>
+    <div class="section-head"><h2>Where are your customers getting stuck?</h2></div>
+    {{FUNNEL}}
+  </div>
+</section>
+
+<section class="section dark meta-now">
+  <div class="wrap">
+    <div class="section-head"><h2>Meta now uses your ad to help decide who sees it.</h2></div>
+    <div class="then-now">
+      <figure class="tn-card tn-then">
+        <div class="tn-head"><span class="tn-year">2020</span></div>
+        <div class="tn-viz">{{DOTS:then}}</div>
+        <p class="tn-cap">Each dot is a person on Facebook and Instagram, and the box is the audience you picked.</p>
+        <dl class="tn-setup">
+          <div><dt>Targeting</dt><dd>Camping and tents, ages 25 to 54</dd></div>
+          <div><dt>Example ad</dt><dd>"Quality tents for every adventure."</dd></div>
+        </dl>
+        <figcaption class="tn-text">You chose who saw your ads. You stacked interests, built lookalikes of your buyers and set the ages, so a general ad still reached the people you were after.</figcaption>
+      </figure>
+      <figure class="tn-card tn-now" data-ad="specific">
+        <div class="tn-head"><span class="tn-year">Now</span>
+          <div class="tn-switch" role="group" aria-label="Example ad"><button type="button" class="seg" data-ad="specific" aria-pressed="true">Specific ad</button><button type="button" class="seg" data-ad="general" aria-pressed="false">General ad</button></div>
+        </div>
+        <div class="tn-viz">{{DOTS:now}}</div>
+        <p class="sr-only" aria-live="polite" data-tn-live></p>
+        <p class="tn-cap"><span data-ad="specific">Meta has more to go on, so it can find more of the people with that exact problem.</span><span data-ad="general" hidden>Meta has less to go on, so the ad goes out to a wider mix of people.</span></p>
+        <dl class="tn-setup">
+          <div><dt>Targeting</dt><dd>Advantage+ audience, which lets Meta decide</dd></div>
+          <div><dt>Example ad</dt><dd><span data-ad="specific">"Everyone else at the campsite is unpacked, and I'm still fighting with my tent."</span><span data-ad="general" hidden>"Quality tents for every adventure."</span></dd></div>
+        </dl>
+        <figcaption class="tn-text">Meta does more of the targeting on its own now. The clearer your ad is about who it's for and what problem it solves, the easier it is for Meta to find those people.</figcaption>
+      </figure>
     </div>
+    <p class="tn-after">People want to feel heard, too. They stop for an ad that names their exact problem in the words they'd use, so every ad we make starts from something real buyers say.</p>
   </div>
 </section>
 
@@ -64,12 +80,12 @@ description: Mad Demand runs Meta and Google ads for ecommerce and lead gen bran
   <div class="wrap">
     <div class="section-head"><h2>Here's everything we do for you.</h2></div>
     <div class="services">
-      <div class="service"><div class="ico">{{ICON:meta}}</div><h3>Meta ads</h3><p>We build, test and run your Facebook and Instagram ads, and we check them every day.</p></div>
-      <div class="service"><div class="ico">{{ICON:google}}</div><h3>Google Ads</h3><p>We run search campaigns that reach people who are already looking for what you sell.</p></div>
-      <div class="service"><div class="ico">{{ICON:page}}</div><h3>Landing pages</h3><p>We build pages that match your ads and make the offer easy to say yes to.</p></div>
-      <div class="service"><div class="ico">{{ICON:image}}</div><h3>Ad images</h3><p>Our team designs new ad images for every round of testing.</p></div>
-      <div class="service"><div class="ico">{{ICON:message}}</div><h3>Messaging and offers</h3><p>Before we write any ads, we pin down what makes your brand different.</p></div>
-      <div class="service"><div class="ico">{{ICON:chart}}</div><h3>Tracking and reporting</h3><p>We judge every result by what you actually sold and report on it every week.</p></div>
+      <div class="service"><div class="ico">{{ICON:meta}}</div><h3><a href="{{ROOT}}services/#meta-ads">Meta ads</a></h3><p>We build, test and run your Facebook and Instagram ads, and we check them every day.</p></div>
+      <div class="service"><div class="ico">{{ICON:google}}</div><h3><a href="{{ROOT}}services/#google-ads">Google Ads</a></h3><p>We run search campaigns that reach people who are already looking for what you sell.</p></div>
+      <div class="service"><div class="ico">{{ICON:page}}</div><h3><a href="{{ROOT}}services/#landing-pages">Landing pages</a></h3><p>We build pages that match your ads and make the offer easy to say yes to.</p></div>
+      <div class="service"><div class="ico">{{ICON:image}}</div><h3><a href="{{ROOT}}services/#ad-images">Ad images</a></h3><p>Our team designs new ad images for every round of testing.</p></div>
+      <div class="service"><div class="ico">{{ICON:message}}</div><h3><a href="{{ROOT}}services/#messaging">Messaging and offers</a></h3><p>Before we write any ads, we pin down what makes your brand different.</p></div>
+      <div class="service"><div class="ico">{{ICON:chart}}</div><h3><a href="{{ROOT}}services/#tracking">Tracking and reporting</a></h3><p>We judge every result by what you actually sold and report on it every week.</p></div>
     </div>
     <div class="after"><a class="link-arrow" href="{{ROOT}}services/">See how we work</a></div>
   </div>
@@ -88,11 +104,6 @@ description: Mad Demand runs Meta and Google ads for ecommerce and lead gen bran
     <div>
       <h2>I've run paid ads for nine years and managed over $14 million in ad spend.</h2>
       <p>I'm Jeremy Hammer, and I run Mad Demand out of Utah. I have a background in psychology and graphic design, and I have a team on creative, landing pages, tracking and reporting.</p>
-      <div class="stats">
-        <div><strong>9 years</strong><span>Running paid ads</span></div>
-        <div><strong>$14M+</strong><span>In ad spend managed</span></div>
-        <div><strong>Hundreds</strong><span>Of ad accounts audited</span></div>
-      </div>
       <a class="link-arrow" href="{{ROOT}}about/">More about us</a>
     </div>
   </div>

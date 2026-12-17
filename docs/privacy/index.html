@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(h){h.classList.add("js");if(/[?&]motion=off/.test(location.search))h.classList.add("no-motion");setTimeout(function(){if(!window.mdReady){window.mdLate=true;h.classList.remove("js")}},4000)})(document.documentElement)</script>
 <title>Privacy | Mad Demand</title>
-<meta name="description" content="How the Mad Demand website handles your information. No cookies, no analytics and no ad tracking.">
+<meta name="description" content="How the Mad Demand website handles your information, including the Meta Pixel, hosting, and booking calls.">
 <link rel="canonical" href="https://maddemand.com/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mad Demand">
 <meta property="og:title" content="Privacy | Mad Demand">
-<meta property="og:description" content="How the Mad Demand website handles your information. No cookies, no analytics and no ad tracking.">
+<meta property="og:description" content="How the Mad Demand website handles your information, including the Meta Pixel, hosting, and booking calls.">
 <meta property="og:url" content="https://maddemand.com/privacy/">
 <meta property="og:image" content="https://maddemand.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +23,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Poppins:wght@500;600;700&amp;display=swap">
-<link rel="stylesheet" href="../assets/css/site.css?v=711105bb">
+<link rel="stylesheet" href="../assets/css/site.css?v=bc043761">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1665770407578376');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1665770407578376&amp;ev=PageView&amp;noscript=1" /></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,12 +63,12 @@
 <section class="section">
   <div class="wrap">
     <div class="prose">
-      <p>Last updated December 12, 2026.</p>
+      <p>Last updated December 17, 2026.</p>
 
-      <h2>This site doesn’t track you.</h2>
-      <p>We don’t use cookies, analytics or ad tracking pixels on this site. There are no forms here, so we don’t collect anything from you while you browse.</p>
+      <h2>We use the Meta Pixel for analytics and ad measurement.</h2>
+      <p>This site uses the Meta Pixel (Facebook) to understand how visitors use the site, measure how our ads perform, and reach people who have visited Mad Demand. When you browse, Meta may set or read cookies in your browser and receive basic visit information such as the pages you view, your IP address, and browser details. You can limit or block this at any time in your browser settings, with an ad blocker, or in your Meta ad preferences.</p>
 
-      <h2>A few outside services see basic information when you visit.</h2>
+      <h2>A few other outside services see basic information when you visit.</h2>
       <ul>
         <li>The site is hosted on GitHub Pages, and GitHub may log your IP address to keep the service secure.</li>
         <li>The fonts load from Google Fonts, so your browser asks Google’s servers for them, and Google can see your IP address when it does.</li>
@@ -64,9 +80,6 @@
 
       <h2>You can ask us to delete your information.</h2>
       <p>If you’ve booked a call and want your information deleted, tell us on the call or reply to your booking confirmation email, and we’ll delete it.</p>
-
-      <h2>If we add tracking later, we’ll ask you first.</h2>
-      <p>If we ever add analytics or an ad pixel, we’ll update this page and ask for your consent before any of it runs.</p>
     </div>
   </div>
 </section></main>
@@ -89,12 +102,6 @@
     <div class="foot-bottom"><span>&copy; 2026 Mad Demand LLC</span><a href="#top" onclick="window.scrollTo(0,0);return false;">Back to top</a></div>
   </div>
 </footer>
-<script>
-document.querySelector('.nav-toggle').addEventListener('click', function () {
-  var open = document.querySelector('.site-header').classList.toggle('open');
-  this.setAttribute('aria-expanded', open);
-  this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-});
-</script>
+<script src="../assets/js/site.js?v=51033b8f" defer></script>
 </body>
 </html>

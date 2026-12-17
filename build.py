@@ -19,7 +19,8 @@ OUT = os.path.join(ROOT, "docs")
 
 SITE_URL = "https://maddemand.com"                      # the final address, used in search and social tags
 BOOK = "https://calendly.com/jeremy-blackbearads/30min"  # every "Book a call" button goes here
-CUSTOM_DOMAIN = os.environ.get("MD_DOMAIN", "")          # set to maddemand.com once DNS points at GitHub Pages
+CUSTOM_DOMAIN = os.environ.get("MD_DOMAIN", "maddemand.com")  # custom domain for GitHub Pages CNAME
+META_PIXEL_ID = "1665770407578376"
 BASE_PATH = os.environ.get("MD_BASE", "/")               # where the site lives; only the 404 page needs it
 YEAR = datetime.date.today().year
 
@@ -143,6 +144,7 @@ def rel(depth):
 
 
 CSS_VERSION = hashlib.md5(open(os.path.join(ROOT, "assets/css/site.css"), "rb").read()).hexdigest()[:8]
+JS_VERSION = hashlib.md5(open(os.path.join(ROOT, "assets/js/site.js"), "rb").read()).hexdigest()[:8]
 
 
 def head(title, desc, path, depth, og_type="website", extra=""):
@@ -156,6 +158,7 @@ def head(title, desc, path, depth, og_type="website", extra=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(h){{h.classList.add("js");if(/[?&]motion=off/.test(location.search))h.classList.add("no-motion");setTimeout(function(){{if(!window.mdReady){{window.mdLate=true;h.classList.remove("js")}}}},4000)}})(document.documentElement)</script>
 {base}<title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{SITE_URL}{path}">
@@ -176,6 +179,21 @@ def head(title, desc, path, depth, og_type="website", extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Poppins:wght@500;600;700&amp;display=swap">
 <link rel="stylesheet" href="{r}assets/css/site.css?v={CSS_VERSION}">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)}};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '{META_PIXEL_ID}');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={META_PIXEL_ID}&amp;ev=PageView&amp;noscript=1" /></noscript>
+<!-- End Meta Pixel Code -->
 {extra}</head>
 <body>
 """
@@ -226,13 +244,7 @@ def footer(depth, path=""):
     <div class="foot-bottom"><span>&copy; {YEAR} Mad Demand LLC</span><a href="#top" onclick="window.scrollTo(0,0);return false;">Back to top</a></div>
   </div>
 </footer>
-<script>
-document.querySelector('.nav-toggle').addEventListener('click', function () {{
-  var open = document.querySelector('.site-header').classList.toggle('open');
-  this.setAttribute('aria-expanded', open);
-  this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-}});
-</script>
+<script src="{r}assets/js/site.js?v={JS_VERSION}" defer></script>
 </body>
 </html>
 """
@@ -279,27 +291,169 @@ RESULTS_ONLY = [
 ]
 
 
+def logo_height(w, h, area=2600, max_w=120, max_h=44):
+    """Shown height for a logo so wide and square logos cover about the same area."""
+    ratio = w / h
+    shown = min(max_h, (area / ratio) ** .5)
+    if shown * ratio > max_w:
+        shown = max_w / ratio
+    return round(shown, 1)
+
+
 def logos_block(r):
-    items = "".join(f'<li><img src="{r}assets/img/logos/{f}.webp" alt="{html.escape(n)}" width="{w}" height="{h}" '
-                    f'loading="lazy"></li>' for f, n, w, h in LOGOS)
-    return f'<ul class="logos">{items}</ul>'
+    items = "".join(f'<li style="--h:{logo_height(w, h)}px"><img src="{r}assets/img/logos/{f}.webp" '
+                    f'alt="{html.escape(n)}" width="{w}" height="{h}" loading="lazy"></li>' for f, n, w, h in LOGOS)
+    return f'<ul class="logos" role="list">{items}</ul>'
+
+
+STAR = ('<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="currentColor" '
+        'd="M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z"/></svg>')
 
 
 def reviews_block():
     cards = []
     for quote, name, role in REVIEWS:
-        cards.append(f'<figure class="review"><div class="stars" aria-label="5 out of 5 stars">\u2605\u2605\u2605\u2605\u2605</div>'
+        cards.append(f'<figure class="review"><div class="stars" role="img" aria-label="5 out of 5 stars">{STAR * 5}</div>'
                      f'<blockquote><p>\u201c{html.escape(quote, quote=False)}\u201d</p></blockquote>'
                      f'<figcaption><strong>{name}</strong>{role}</figcaption></figure>')
     return f'<div class="reviews">{"".join(cards)}</div>'
 
 
+# The funnel on the home page: where customers stop, what we do there and what we watch.
+# Each step: band label, where they stop, what we do, what we watch, and a related post ("" for none).
+# Sources: the old home steps, his playbook (what each number shows and how fast) and the lead gen post.
+FUNNEL = {
+    # (label, where they stop, why it happens, blog post). Sources for every line are in BUILD-NOTES.md.
+    "store": ("Online store", "Sales", [
+        ("The ad", "They see your ad and keep scrolling.", [
+            "They can't tell what you're selling in one second.",
+            "The ad doesn't name a problem they actually have.",
+            "They've seen the same ad so many times that they tune it out.",
+        ], "if-a-stranger-cant-get-your-ad-in-one-second-it-isnt-ready"),
+        ("The page", "They click your ad and leave the page.", [
+            "The page is slow to load on their phone.",
+            "The top of the page doesn't match the ad they clicked.",
+            "There's so much going on that they can't tell what to do next.",
+        ], "make-the-path-from-your-ad-to-the-checkout-short-and-obvious"),
+        ("The cart", "They add to cart and never start checkout.", [
+            "Shipping isn't free on the thing they came to buy.",
+            "The offer isn't good enough.",
+            "The cart pushes more products at them before they've paid.",
+        ], ""),
+        ("The checkout", "They start checkout and don't finish.", [
+            "The shipping cost shows up for the first time.",
+            "They have to make an account before they can pay.",
+            "The discount from the ad isn't applied, so they leave to find a code.",
+        ], "make-the-path-from-your-ad-to-the-checkout-short-and-obvious"),
+    ]),
+    "leads": ("Lead gen", "Clients", [
+        ("The ad", "They see your ad and keep scrolling.", [
+            "They can't tell what you do in one second.",
+            "The ad doesn't say who it's for, so they don't see themselves in it.",
+            "It doesn't name the problem they're trying to fix.",
+        ], "if-a-stranger-cant-get-your-ad-in-one-second-it-isnt-ready"),
+        ("The booking", "They click your ad and never book a call.", [
+            "The campaign is set to find people who fill out forms, not people who book.",
+            "The ads are reaching the wrong people.",
+            "Nobody follows up with new leads.",
+        ], "set-your-lead-gen-campaigns-to-find-people-who-book-a-call"),
+        ("The call", "They book a call but aren't a fit or don't show up.", [
+            "Nothing sorts out the people who aren't a fit before they land on the calendar.",
+            "What happens after they book doesn't get them to the call.",
+        ], "set-your-lead-gen-campaigns-to-find-people-who-book-a-call"),
+        ("The close", "They show up and don't become a client.", [
+            "The offer isn't strong enough to say yes to.",
+            "The sales call isn't closing them.",
+        ], ""),
+    ]),
+}
+FUNNEL_WIDTHS = (100, 84, 68, 52, 36)  # band widths in percent, top to bottom, then the result at the bottom
+
+
+def funnel_block(r):
+    modes = list(FUNNEL)
+    seg = "".join(f'<button type="button" class="seg" data-mode="{m}" aria-pressed="{str(i == 0).lower()}">'
+                  f'{FUNNEL[m][0]}</button>' for i, m in enumerate(modes))
+    bands, panels = [], []
+    for i in range(4):
+        w, nxt = FUNNEL_WIDTHS[i], FUNNEL_WIDTHS[i + 1]
+        inset = round((w - nxt) / 2 / w * 100, 2)
+        names = "".join(f'<span class="m-{m}">{FUNNEL[m][2][i][0]}</span>' for m in modes)
+        sel = "true" if i == 0 else "false"
+        bands.append(f'<button type="button" class="fn-band" role="tab" id="fn-tab-{i + 1}" aria-selected="{sel}" '
+                     f'aria-controls="fn-{modes[0]}-{i + 1}" tabindex="{0 if i == 0 else -1}" '
+                     f'style="--w:{w}%;--inset:{inset}%;--i:{i}"><span class="fn-num">{i + 1}</span>'
+                     f'<span class="fn-name">{names}</span></button>')
+    for m in modes:
+        panels.append(f'<div class="fn-set" data-mode="{m}"><p class="fn-set-title">{FUNNEL[m][0]}</p>')
+        for i, (label, stop, why, post) in enumerate(FUNNEL[m][2]):
+            more = (f'<a class="fn-more link-arrow" href="{r}blog/{post}/">Read more'
+                    f'<span class="sr-only"> about {label.lower()} on our blog</span></a>') if post else ""
+            active = " is-active" if (m == modes[0] and i == 0) else ""
+            panels.append(f'<div class="fn-panel{active}" id="fn-{m}-{i + 1}" '
+                          f'data-mode="{m}" data-step="{i + 1}">'
+                          f'<div class="fn-step"><i>{i + 1}</i>{label}</div><h3>{stop}</h3>'
+                          f'<p class="fn-why">Why it happens</p><ul class="fn-reasons" role="list">'
+                          f'{"".join(f"<li>{w}</li>" for w in why)}</ul>{more}</div>')
+        panels.append("</div>")
+    outs = "".join(f'<span class="m-{m}">{FUNNEL[m][1]}</span>' for m in modes)
+    return f"""<div class="funnel" data-mode="{modes[0]}">
+      <div class="fn-switch" role="group" aria-label="Show the steps for">{seg}</div>
+      <div class="fn-body">
+        <div class="fn-shape">
+          <div class="fn-bands" role="tablist" aria-label="Steps where customers get stuck" aria-orientation="vertical">{"".join(bands)}</div>
+          <div class="fn-out" style="--w:{FUNNEL_WIDTHS[4]}%" aria-hidden="true">{outs}</div>
+          <div class="fn-dots" aria-hidden="true"></div>
+        </div>
+        <div class="fn-panels">{"".join(panels)}</div>
+      </div>
+    </div>"""
+
+
+def dot_grid(kind):
+    """The crowd of dots in the Meta 2020 vs now cards. Each dot is a person; the build fixes which ones light up."""
+    cols, rows, step = 14, 7, 20
+    specific = [(1, 5), (2, 1), (3, 3), (5, 0), (5, 6), (6, 3), (8, 1), (8, 5), (10, 3), (11, 0), (12, 5), (13, 2)]
+    general = [(0, 1), (0, 4), (1, 2), (2, 6), (3, 0), (3, 5), (4, 2), (4, 4), (5, 1), (6, 5), (6, 0), (7, 3),
+               (7, 6), (8, 2), (9, 0), (9, 4), (9, 6), (10, 1), (10, 5), (11, 3), (11, 6), (12, 0), (12, 2), (13, 4),
+               (13, 6), (2, 3), (4, 6), (7, 1), (1, 0), (12, 3)]
+    parts = []
+    if kind == "then":
+        parts.append(f'<rect class="box" x="{step + 1}" y="{step + 1}" width="{5 * step - 2}" height="{4 * step - 2}" rx="8"/>')
+    else:
+        for n, (c, rw) in enumerate(specific):
+            parts.append(f'<circle class="halo" cx="{c * step + 10}" cy="{rw * step + 10}" r="9" style="--d:{n * 70}ms"/>')
+    for rw in range(rows):
+        for c in range(cols):
+            cls = ["p"]
+            if kind == "then" and 1 <= c <= 5 and 1 <= rw <= 4:
+                cls.append("in")
+                d = ((c - 1) + (rw - 1) * 5) * 30
+            elif kind == "now":
+                d = 0
+                if (c, rw) in specific:
+                    cls.append("s")
+                    d = specific.index((c, rw)) * 70
+                if (c, rw) in general:
+                    cls.append("g")
+                    d = d or general.index((c, rw)) * 25
+            else:
+                d = 0
+            style = f' style="--d:{d}ms"' if d else ""
+            parts.append(f'<circle class="{" ".join(cls)}" cx="{c * step + 10}" cy="{rw * step + 10}" r="4.6"{style}/>')
+    label = ("A crowd of people shown as dots, with a box drawn around one group." if kind == "then"
+             else "A crowd of people shown as dots. The dots that light up are the people who see the ad.")
+    return (f'<svg class="dots" viewBox="0 0 {cols * step} {rows * step}" role="img" aria-label="{label}">'
+            + "".join(parts) + "</svg>")
+
+
 def card_html(c, r):
     tags = "".join(f'<span class="tag">{t.strip()}</span>' for t in c["tags"].split(",") if t.strip())
-    big = f'{c["before"]}<span class="arrow" aria-label="to"> \u2192 </span>{c["after"]}'
+    big = (f'{c["before"]} <span class="to"><span class="arrow" aria-hidden="true">\u2192</span>'
+           f'<span class="sr-only">to</span> {c["after"]}</span>')
     if not c["before"]:
         big = c["after"]
-    size = " long" if len(c["before"] + c["after"]) >= 14 else ""
+    size = " long" if len(c["before"] + c["after"]) >= 13 else ""
     inner = (f'<div class="who"><strong>{c["name"]}</strong>{c["kind"]}</div>'
              f'<div class="big{size}">{big}</div><p class="what">{c["what"]}</p><div class="tags">{tags}</div>')
     if c.get("slug"):
@@ -321,7 +475,8 @@ def write(path, content):
 
 def fill(body, r, extra=None):
     tokens = {"{{ROOT}}": r, "{{BOOK}}": BOOK, "{{BOOK_BUTTON}}": book_button(), "{{ARROW}}": ARROW,
-              "{{LOGOS}}": logos_block(r), "{{REVIEWS}}": reviews_block(), "{{CTA}}": cta(), "{{NEW_TAB}}": NEW_TAB}
+              "{{LOGOS}}": logos_block(r), "{{REVIEWS}}": reviews_block(), "{{CTA}}": cta(), "{{NEW_TAB}}": NEW_TAB,
+              "{{FUNNEL}}": funnel_block(r), "{{DOTS:then}}": dot_grid("then"), "{{DOTS:now}}": dot_grid("now")}
     tokens.update(extra or {})
     for k, v in tokens.items():
         body = body.replace(k, v)

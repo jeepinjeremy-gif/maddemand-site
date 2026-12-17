@@ -40,6 +40,8 @@ class Page(HTMLParser):
             self.links.append(a["href"])
         if tag in ("link",) and a.get("rel") in ("stylesheet", "icon", "apple-touch-icon"):
             self.links.append(a["href"])
+        if tag == "script" and "src" in a:
+            self.links.append(a["src"])
         if tag == "img":
             self.imgs.append(a)
         if tag in ("h1", "h2", "h3"):
@@ -90,7 +92,10 @@ def main():
                     problems.append(f"{rel}: image without alt {img.get('src')}")
                 if not img.get("width") or not img.get("height"):
                     problems.append(f"{rel}: image without width/height {img.get('src')}")
-                target = urlparse(urljoin(base, img.get("src", ""))).path.lstrip("/")
+                src_url = img.get("src", "")
+                if src_url.startswith(("http://", "https://")):
+                    continue
+                target = urlparse(urljoin(base, src_url)).path.lstrip("/")
                 if not os.path.exists(os.path.join(DOCS, target)):
                     problems.append(f"{rel}: missing image {img.get('src')}")
             if len(p.h1) != 1:
